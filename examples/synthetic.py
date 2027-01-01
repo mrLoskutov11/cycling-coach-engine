@@ -1,8 +1,12 @@
 """A fictional athlete used by all examples. None of these numbers describe a real person."""
 
+import sys
 from datetime import date, time, timedelta
 
 import cycling_coach_engine as cce
+
+# Workout names contain "′": print "?" rather than crash on a legacy Windows code page (redirected output).
+sys.stdout.reconfigure(errors="replace")
 
 MONDAY = date(2031, 3, 3)
 FTP = 250.0

@@ -1,5 +1,6 @@
 """Every example runs as a script and produces the documented result."""
 
+import os
 import runpy
 import subprocess
 import sys
@@ -21,7 +22,8 @@ def result_of(name: str):
 
 @pytest.mark.parametrize("name", sorted(p.name for p in EXAMPLES.glob("0*.py")))
 def test_runs_as_script(name: str) -> None:
-    done = subprocess.run([sys.executable, str(EXAMPLES / name)], capture_output=True, text=True, timeout=60)
+    done = subprocess.run([sys.executable, str(EXAMPLES / name)], capture_output=True, text=True, timeout=60,
+                          encoding="cp1252", env=os.environ | {"PYTHONIOENCODING": "cp1252"})  # as on Windows CI
     assert done.returncode == 0, done.stderr
     assert done.stdout
 
