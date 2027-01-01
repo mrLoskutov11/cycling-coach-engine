@@ -58,3 +58,12 @@ def test_readme_chart_is_up_to_date() -> None:
     namespace = runpy.run_path(str(EXAMPLES / "render_week_svg.py"))
     chart = EXAMPLES.parent / "docs" / "week.svg"
     assert chart.read_text(encoding="utf-8") == namespace["render"]()
+
+
+def test_game_rewards_the_plan_and_not_the_volume() -> None:
+    result = result_of("06_game.py")
+    assert result["week"].boss.status == "beaten" and result["museum"] and result["twin"].effort
+    steady, half_as_fit, ignores, skips, overdoes, weekend = result["league"].values()
+    assert steady[1] == half_as_fit[1] == 700
+    assert overdoes[0] > steady[0]  # more load, fewer points
+    assert ignores[1] <= 650 and max(skips[1], overdoes[1], weekend[1]) < ignores[1]

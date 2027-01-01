@@ -8,8 +8,9 @@ your application  ->  cycling_coach_engine.domain  <-  cycling_coach_engine.engi
 
 - `domain`: pydantic models and enums. No behaviour that depends on the outside world.
 - `engine`: functions over those models. No I/O; decisions do not depend on the clock or randomness.
+- `game`: an optional layer over stored plans and rides. It reads engine results; the engine never imports it.
 - `methodology`: loads `thresholds.json`, the only package data.
-- `__init__`: the public API. Anything not exported there is internal and may change.
+- `__init__`: the public API. Anything not exported there or from `game` is internal and may change.
 
 ## Data flow
 
