@@ -48,7 +48,7 @@ from cycling_coach_engine.engine.recovery import RecoveryStatus, assess
 from cycling_coach_engine.engine.return_protocol import trigger as propose_return
 from cycling_coach_engine.engine.weekly import WeekBuildResult, build_week, week_start_of
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "Activity",

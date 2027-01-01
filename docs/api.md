@@ -1,6 +1,7 @@
 # API overview
 
-Everything here is importable from `cycling_coach_engine`. Anything else is internal.
+Everything here is importable from `cycling_coach_engine`. The game layer, `cycling_coach_engine.game`, is described in
+[game.md](game.md). Anything else is internal.
 
 ## Functions
 

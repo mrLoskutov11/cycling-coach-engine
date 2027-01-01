@@ -3,7 +3,7 @@
 A typed Python library for adaptive endurance training planning: deterministic rules make every decision, each
 decision carries machine-readable reason codes, and no account, network or language model is required.
 
-> Status: early release (0.1.0). The API may change before 1.0. Licensed under [Apache-2.0](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/LICENSE).
+> Status: early release (0.2.0). The API may change before 1.0. Licensed under [Apache-2.0](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/LICENSE).
 
 ## The problem
 
@@ -26,6 +26,8 @@ or test training-adaptation rules in code.
 - Return-to-training protocol after a break (proposed, applied only once confirmed)
 - Critical power fit, durability assessment and event-day fitness forecast
 - Reason codes and factors on every planning decision
+- Optional game layer: points, a weekly boss, a friends league and crowns for following your own plan, not for riding
+  more ([docs/game.md](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/docs/game.md))
 
 ## What is different here
 
@@ -52,7 +54,7 @@ Details: [ARCHITECTURE.md](https://github.com/mrLoskutov11/cycling-coach-engine/
 Requires Python 3.11 or newer. The package is not on PyPI yet; install the tagged release from GitHub:
 
 ```bash
-pip install "git+https://github.com/mrLoskutov11/cycling-coach-engine@v0.1.0"
+pip install "git+https://github.com/mrLoskutov11/cycling-coach-engine@v0.2.0"
 ```
 
 Or from a source checkout: `pip install .`
@@ -107,6 +109,7 @@ Sun 09.03  Long ride (165 min, 110 TSS)
 | [03_execution_analysis.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/03_execution_analysis.py) | Intervals versus power stream | On target: 3/3, completed. 10 % under: 0/3, failed |
 | [04_explain_decision.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/04_explain_decision.py) | Why the week looks like this | Reason codes, sentences and factors as JSON |
 | [05_ai_assistant.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/05_ai_assistant.py) | LLM integration without an API call | The prompt payload you would send |
+| [06_game.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/06_game.py) | Game layer and a simulated league | The steady riders lead the league; the rider with the most TSS is near the bottom |
 
 Run one after installing: `python examples/01_weekly_plan.py`.
 
