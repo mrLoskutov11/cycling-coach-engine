@@ -69,10 +69,17 @@ def test_key_session_that_cannot_fit_becomes_easy_and_is_handed_back(key_day):
     assert not decision.sessions[0].is_key and decision.displaced_key is not None
 
 
-@pytest.mark.xfail(strict=True, reason="known issue: a window under 30 min is reused as a 'moved slot' and overrun")
-def test_window_too_short_to_train_in_is_not_overrun(key_day):
-    decision = adapt(key_day, availability=[override(key_day, windows=[window(10)])])
-    assert sum(s.workout.duration_min for s in decision.sessions) <= 10
+@pytest.mark.parametrize("minutes", [10, 29])
+def test_window_too_short_to_train_in_cancels(key_day, minutes):
+    decision = adapt(key_day, availability=[override(key_day, windows=[window(minutes)])])
+    assert "no_window" in decision.reason_codes and "moved_slot" not in decision.reason_codes
+    assert decision.sessions == [] and decision.displaced_key is not None
+
+
+def test_too_short_preferred_slot_falls_back_to_a_usable_one(key_day):
+    windows = [window(10), window(90, cce.Slot.DAY, 12)]
+    decision = adapt(key_day, availability=[override(key_day, windows=windows)])
+    assert "moved_slot" in decision.reason_codes and decision.sessions[0].slot == cce.Slot.DAY
 
 
 def test_feeling_tired_removes_intensity(key_day):

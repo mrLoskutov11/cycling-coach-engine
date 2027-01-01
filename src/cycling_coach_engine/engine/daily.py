@@ -118,7 +118,8 @@ def adapt_day(ctx: PlanningContext, day: DayPlan, *, plan_type: TrainingPlanType
         # --- window ---
         win = av.window(s.slot)
         if win is None or win.max_min < 30:
-            alt = av.best_window([Slot.EVENING, Slot.MORNING, Slot.DAY])
+            alt = next((w for slot in (Slot.EVENING, Slot.MORNING, Slot.DAY)
+                        if (w := av.window(slot)) and w.max_min >= 30), None)  # a shorter window is not trainable
             if alt and alt.slot not in {x.slot for x in out}:
                 cur = cur.model_copy(update={"slot": alt.slot})
                 win = alt

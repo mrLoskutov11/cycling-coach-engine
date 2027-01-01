@@ -4,6 +4,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.1.0] - unreleased
 
+### Fixed
+
+- `adapt_day` no longer schedules a ride into a time window shorter than 30 minutes (the private original did).
+
 ### Added
 
 - Initial extraction of the planning engine from a private application, with English messages and neutral defaults:

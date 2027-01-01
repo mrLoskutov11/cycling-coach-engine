@@ -135,8 +135,6 @@ regression tests over synthetic scenarios, and tests that run every example.
 - Without any fitness history the engine assumes CTL 40. Supply real `Wellness` data before trusting a target.
 - After a break, `propose_return` only proposes; easy weeks apply after you set `confirmed=True`.
 - FTP is an input. The engine never changes it.
-- Known issue: when a day's only time window is under 30 minutes, `adapt_day` can still schedule an easy ride
-  longer than the window and report `moved_slot`.
 - Fitness metrics (CTL, ATL) are inputs; the library does not compute them from files.
 - No file import (FIT, GPX, TCX), no service connectors, no storage.
 - Explanations and workout names are English strings; there is no localization layer yet.
