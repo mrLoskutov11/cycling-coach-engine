@@ -3,8 +3,7 @@
 A typed Python library for adaptive endurance training planning: deterministic rules make every decision, each
 decision carries machine-readable reason codes, and no account, network or language model is required.
 
-> Status: pre-release (0.1.0, no tagged release, not on PyPI). The API may change before 1.0. Licensed under
-> [Apache-2.0](LICENSE).
+> Status: early release (0.1.0). The API may change before 1.0. Licensed under [Apache-2.0](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/LICENSE).
 
 ## The problem
 
@@ -46,15 +45,17 @@ flowchart LR
     E -. facts only, optional .-> F[LLM phrases an explanation]
 ```
 
-Details: [ARCHITECTURE.md](ARCHITECTURE.md).
+Details: [ARCHITECTURE.md](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/ARCHITECTURE.md).
 
 ## Install
 
-Requires Python 3.11 or newer. The package is not on PyPI; install from a source checkout:
+Requires Python 3.11 or newer. The package is not on PyPI yet; install the tagged release from GitHub:
 
 ```bash
-pip install .
+pip install "git+https://github.com/mrLoskutov11/cycling-coach-engine@v0.1.0"
 ```
+
+Or from a source checkout: `pip install .`
 
 ## Quick start
 
@@ -83,7 +84,7 @@ print(result.reason_codes)
 
 ## Example input and output
 
-The [weekly plan example](examples/01_weekly_plan.py) uses a fictional athlete (CTL 55, FTP 250 W, about five rides
+The [weekly plan example](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/01_weekly_plan.py) uses a fictional athlete (CTL 55, FTP 250 W, about five rides
 a week) and prints:
 
 ```text
@@ -97,15 +98,15 @@ Sat 08.03  Z2 endurance (120 min, 91 TSS)
 Sun 09.03  Long ride (165 min, 110 TSS)
 ```
 
-![Example week](docs/week.svg)
+![Example week](https://raw.githubusercontent.com/mrLoskutov11/cycling-coach-engine/main/docs/week.svg)
 
 | Example | Shows | Expected result |
 |---|---|---|
-| [01_weekly_plan.py](examples/01_weekly_plan.py) | Week generation | The week above |
-| [02_adaptive_recovery.py](examples/02_adaptive_recovery.py) | Low HRV before a key session | Normal day unchanged; poor recovery replaces intensity with endurance |
-| [03_execution_analysis.py](examples/03_execution_analysis.py) | Intervals versus power stream | On target: 3/3, completed. 10 % under: 0/3, failed |
-| [04_explain_decision.py](examples/04_explain_decision.py) | Why the week looks like this | Reason codes, sentences and factors as JSON |
-| [05_ai_assistant.py](examples/05_ai_assistant.py) | LLM integration without an API call | The prompt payload you would send |
+| [01_weekly_plan.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/01_weekly_plan.py) | Week generation | The week above |
+| [02_adaptive_recovery.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/02_adaptive_recovery.py) | Low HRV before a key session | Normal day unchanged; poor recovery replaces intensity with endurance |
+| [03_execution_analysis.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/03_execution_analysis.py) | Intervals versus power stream | On target: 3/3, completed. 10 % under: 0/3, failed |
+| [04_explain_decision.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/04_explain_decision.py) | Why the week looks like this | Reason codes, sentences and factors as JSON |
+| [05_ai_assistant.py](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/05_ai_assistant.py) | LLM integration without an API call | The prompt payload you would send |
 
 Run one after installing: `python examples/01_weekly_plan.py`.
 
@@ -115,7 +116,7 @@ Run one after installing: `python examples/01_weekly_plan.py`.
 2. Functions take data and return data. No network or storage, and decisions do not read the clock: `today` is an
    input. Only the `WeeklyPlan.created_at` stamp uses the current time.
 3. Decisions return reason codes and factors, so they can be logged, translated and tested.
-4. Thresholds live in [thresholds.json](src/cycling_coach_engine/thresholds.json). Many are project assumptions,
+4. Thresholds live in [thresholds.json](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/src/cycling_coach_engine/thresholds.json). Many are project assumptions,
    not validated physiological constants.
 5. A language model may phrase a decision. It must not alter it.
 
@@ -139,21 +140,21 @@ regression tests over synthetic scenarios, and tests that run every example.
 - No file import (FIT, GPX, TCX), no service connectors, no storage.
 - Explanations and workout names are English strings; there is no localization layer yet.
 - Designed around one athlete and cycling with power. Other uses are untested.
-- Type checking of `engine` has several mypy error classes disabled; see [ROADMAP.md](ROADMAP.md).
+- Type checking of `engine` has several mypy error classes disabled; see [ROADMAP.md](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/ROADMAP.md).
 
 ## Using it with an AI assistant
 
 Call the engine as a tool: build a `PlanningContext` from your data, run a function, pass the resulting facts and
-reason codes to the model for wording. See [example 05](examples/05_ai_assistant.py).
+reason codes to the model for wording. See [example 05](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/examples/05_ai_assistant.py).
 
 ## Contributing
 
-Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). API overview: [docs/api.md](docs/api.md).
+Issues and pull requests are welcome: see [CONTRIBUTING.md](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/CONTRIBUTING.md). API overview: [docs/api.md](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/docs/api.md).
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md).
+See [ROADMAP.md](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/ROADMAP.md).
 
 ## License
 
-[Apache-2.0](LICENSE). Third-party attribution is in [NOTICE](NOTICE).
+[Apache-2.0](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/LICENSE). Third-party attribution is in [NOTICE](https://github.com/mrLoskutov11/cycling-coach-engine/blob/main/NOTICE).
