@@ -3,8 +3,8 @@
 A typed Python library for adaptive endurance training planning: deterministic rules make every decision, each
 decision carries machine-readable reason codes, and no account, network or language model is required.
 
-> Status: pre-release (0.1.0, unpublished). The API may change before 1.0. License not yet chosen, see
-> [LICENSE-PENDING.md](LICENSE-PENDING.md).
+> Status: pre-release (0.1.0, unpublished). The API may change before 1.0. Licensed under
+> [Apache-2.0](LICENSE).
 
 ## The problem
 
@@ -153,3 +153,7 @@ Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). AP
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md).
+
+## License
+
+[Apache-2.0](LICENSE). Third-party attribution is in [NOTICE](NOTICE).

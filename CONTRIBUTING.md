@@ -26,4 +26,4 @@ pytest --cov
 - Use only synthetic data. Never attach real FIT/GPX/TCX files, health records or location data.
 - Do not copy code with an incompatible or unknown license.
 
-Contributions are accepted under the license of the project once chosen (see LICENSE-PENDING.md).
+Contributions are accepted under the [Apache License 2.0](LICENSE).

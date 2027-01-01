@@ -7,6 +7,8 @@ name = "cycling-coach-engine"
 version = "0.1.0"
 description = "Deterministic, explainable adaptive training engine for cycling and endurance apps"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.7,<3"]
 keywords = ["cycling", "endurance", "training-plan", "adaptive-training", "coaching", "power-meter", "hrv"]
@@ -19,8 +21,6 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Operating System :: OS Independent",
     "Typing :: Typed",
-    # Remove once the owner has chosen a license; PyPI publication is intentionally blocked until then.
-    "Private :: Do Not Upload",
 ]
 
 [dependency-groups]
