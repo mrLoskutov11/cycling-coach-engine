@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cycling-coach-engine"
+version = "0.1.0"
+description = "Deterministic, explainable adaptive training engine for cycling and endurance apps"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3"]
+keywords = ["cycling", "endurance", "training-plan", "adaptive-training", "coaching", "power-meter", "hrv"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+    # Remove once the owner has chosen a license; PyPI publication is intentionally blocked until then.
+    "Private :: Do Not Upload",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.14"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cycling_coach_engine"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "docs", "*.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["cycling_coach_engine"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/cycling_coach_engine/engine/*.py" = ["SIM108"]  # kept as in the source application
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["cycling_coach_engine"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+no_implicit_optional = true
+
+# The engine modules are extracted unchanged from a working application and are not yet annotation-clean.
+# Type errors of these classes are tracked in ROADMAP.md; domain models and the public facade are fully checked.
+[[tool.mypy.overrides]]
+module = "cycling_coach_engine.engine.*"
+disable_error_code = ["operator", "union-attr", "arg-type", "type-var", "assignment", "misc", "index",
+                      "var-annotated", "no-redef", "attr-defined", "override", "func-returns-value"]
+
+[[tool.mypy.overrides]]
+module = "cycling_coach_engine.domain.enums"
+disable_error_code = ["override"]  # StrEnum member `title` deliberately shadows str.title

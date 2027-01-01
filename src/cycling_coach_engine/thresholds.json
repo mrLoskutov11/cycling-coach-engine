@@ -1,0 +1,255 @@
+{
+  "key_stimulus": {
+    "sweet_spot_min": 20,
+    "threshold_min": 15,
+    "vo2max_min": 8,
+    "vo2max_effort_s": 30,
+    "steady_effort_s": 180,
+    "vo2max_share": 0.08,
+    "steady_share": 0.12,
+    "threshold_work_pct": 0.94
+  },
+  "unplanned_load": {
+    "significant_unplanned_tss": 60,
+    "significant_excess_tss": 50,
+    "rest_day_significant_tss": 40,
+    "shorten_excess_tss": 80,
+    "second_day_excess_tss": 150,
+    "hard_if": 0.85,
+    "easy_if": 0.75,
+    "acute_7d_ratio_high": 1.3,
+    "acute_14d_ratio_high": 1.2,
+    "form_fatigued": -20,
+    "form_replace": -30,
+    "key_shorten_factor": 0.75,
+    "long_shorten_factor": 0.7,
+    "endurance_shorten_factor": 0.75,
+    "endurance_replace_factor": 0.5
+  },
+  "coach_memory": {
+    "min_each": 3,
+    "min_diff": 0.15,
+    "tolerant_max_diff": 0.05,
+    "active_confidence": 0.6,
+    "min_observation_confidence": 0.5,
+    "heavy_prev_tss": 80,
+    "light_prev_tss": 40,
+    "lookback_days": 180
+  },
+  "athlete_response": {
+    "heavy_ctl_ratio": 1.5,
+    "heavy_min_tss": 80,
+    "baseline_days": 28,
+    "baseline_min": 7,
+    "hrv_floor": 0.8,
+    "rhr_ceiling": 6,
+    "min_each": 3,
+    "fast_min": 0.85,
+    "slow_max": 0.6,
+    "intensity_window": 4,
+    "struggling_max": 0.75,
+    "struggling_rpe": 8.5,
+    "absorbing_min": 0.95,
+    "absorbing_rpe": 7,
+    "active_confidence": 0.6,
+    "min_observation_confidence": 0.5
+  },
+  "recovery": {
+    "baseline_days": 28,
+    "min_baseline_days": 7,
+    "hrv_low_ratio": 0.8,
+    "rhr_rise_bpm": 6,
+    "short_sleep_h": 5,
+    "sleep_score_low": 50,
+    "sleep_quality_poor": 4,
+    "failed_key_window_days": 3,
+    "return_gap_days": 5,
+    "return_long_gap_days": 14,
+    "return_recent_days": 14,
+    "return_load_ratio": 0.7,
+    "return_long_ride_max_min": 150,
+    "return_min_prior_rides": 3
+  },
+  "season": {
+    "taper_days_a": {
+      "road": 10,
+      "gravel": 12,
+      "ultra": 14,
+      "any": 12
+    },
+    "taper_days_b": 4,
+    "peak_days": 21,
+    "build_days": 49,
+    "recovery_days": {
+      "A": [
+        [
+          0,
+          7
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          8,
+          14
+        ]
+      ],
+      "B": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "C": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "ultra_min_duration_h": 8,
+    "full_cycle_days": 63,
+    "short_taper_days": 5,
+    "deload_every_weeks": 5,
+    "b_taper_load_ratio": 0.8,
+    "recovery_load_ratio_b": 0.6
+  },
+  "forecast": {
+    "ctl_days": 42,
+    "atl_days": 7,
+    "corridor": {
+      "A": [
+        5,
+        25
+      ],
+      "B": [
+        -5,
+        15
+      ]
+    },
+    "fallback_load_ratio": {
+      "base": 1.0,
+      "build": 1.0,
+      "specific": 1.0,
+      "taper": 0.6,
+      "maintenance": 0.9,
+      "recovery": 0.5,
+      "transition": 1.0
+    }
+  },
+  "fatigue": {
+    "min_ride_min": 120,
+    "bin_s": 60,
+    "coast_w": 40,
+    "max_coast_share": 0.1,
+    "max_power_cv": 0.25,
+    "min_steady_bins": 40,
+    "min_steady_share": 0.5,
+    "fresh_kj": 300,
+    "kj_levels": [
+      1000,
+      2000,
+      3000
+    ],
+    "durations_min": [
+      5,
+      20,
+      60
+    ],
+    "trend_weeks": [
+      4,
+      12
+    ]
+  },
+  "plan_actual": {
+    "min_pct": 0.9,
+    "last_n": 3,
+    "reduce_min": 0.03,
+    "reduce_max": 0.05,
+    "format_below": 0.8,
+    "format_min_step_s": 240,
+    "format_step_ratio": 0.75,
+    "max_total_reduction": 0.1,
+    "restore_pct": 0.95
+  },
+  "strength": {
+    "winter_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "per_week": {
+      "base_winter": 3,
+      "base": 2,
+      "build_winter": 2,
+      "build": 1,
+      "peak": 1,
+      "taper_far": 1,
+      "taper": 0,
+      "maintenance": 1,
+      "recovery": 1,
+      "transition_winter": 3,
+      "transition": 0,
+      "transition_shoulder": 2
+    },
+    "taper_far_days": 7,
+    "no_intensity_after_heavy_legs_h": 24,
+    "no_heavy_legs_before_key_h": 48,
+    "high_intensity_types": [
+      "threshold",
+      "vo2max",
+      "anaerobic",
+      "sprint",
+      "race_specific",
+      "race"
+    ],
+    "slot_hours": {
+      "morning": 7,
+      "day": 12,
+      "evening": 18
+    },
+    "unknown_time_hour": 18,
+    "effort_rpe": {
+      "easy": 3,
+      "ok": 5,
+      "hard": 7,
+      "max": 9
+    },
+    "default_minutes": 45,
+    "rir_stable_sessions": 2,
+    "rir_above_target": 1,
+    "low_rir_decrease_pct": 0.05,
+    "counts_in_intervals_days": 90,
+    "shoulder_months": [
+      4,
+      10
+    ]
+  },
+  "return": {
+    "min_gap_days": 5,
+    "short_max_gap_days": 9,
+    "medium_max_gap_days": 20,
+    "short_easy_days": [
+      3,
+      5
+    ],
+    "medium_easy_days": 7,
+    "long_easy_days": 14,
+    "easy_load_ratio": 0.6,
+    "long_easy_load_ratio": 0.55,
+    "easy_max_duration_min": 90,
+    "illness_extra_no_intensity_days": 2,
+    "manual_min_gap_days": 5
+  }
+}
