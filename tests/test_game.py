@@ -179,6 +179,9 @@ def test_ignored_easing_deals_no_damage():
     targets = [NORMAL[0], EASED, *NORMAL[2:]]
     rides = [a if a.date != day(1) else ride(1, 92) for a in follow(targets)]
     assert day(1) not in {h.date for h in play(targets, rides).boss.hits}
+    slightly_over = [a if a.date != day(1) else ride(1, 56) for a in rides]
+    hit = next(h for h in play(targets, slightly_over).boss.hits if h.date == day(1))
+    assert 0.9 * 44 < hit.damage < 44
 
 
 def test_shields_cover_one_missed_easy_day_but_not_a_key_one():

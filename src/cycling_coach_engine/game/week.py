@@ -64,10 +64,13 @@ def _hit(day: DayResult) -> Hit | None:
     target, actual = day.target, day.actual
     if actual is None or not actual.complete or not actual.load or not target.load or ignored_ban(target, actual):
         return None
-    if (target.eased or target.protected) and score_day(target, actual).reason_codes == ("easing_ignored",):
-        return None
     damage = target.load * min(1.0, actual.load / (FULL_FROM * target.load))
     crit = _key_done(day)
+    score = score_day(target, actual)
+    if score.reason_codes == ("easing_ignored",):  # fades together with the points
+        if not score.points:
+            return None
+        damage, crit = damage * score.points / 100, False
     return Hit(date=target.date, damage=round(damage + (CRIT_BONUS * target.key_load if crit else 0), 1),
                reason_code="critical_hit" if crit else "hit")
 

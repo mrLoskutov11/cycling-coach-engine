@@ -58,7 +58,7 @@ hour used by the plan, because gym recordings have no power.
 - Health is the planned load of the week. When the engine lightens the week, the boss weakens by the same amount.
 - A ride deals the load it covers, never more than the day's target. A completed key session adds a quarter.
 - A kept rest day gives a shield. Shields cover one missed easy day a week, never a key session.
-- Riding over an eased day deals no damage.
+- Riding over an eased day takes damage away together with the points, down to none.
 - Less load than planned during illness or injury is taken off the boss. If nothing is left, it stands down: no defeat.
 - A week with nothing planned has no boss.
 
