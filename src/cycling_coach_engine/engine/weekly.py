@@ -711,7 +711,7 @@ def _fit_volume(ctx: PlanningContext, sessions: dict[date, list[PlannedWorkout]]
     if abs(total() - target) / max(target, 1) >= 0.15:
         codes.append("volume_above_limits" if total() > target else "volume_at_limits")
         if limits is not None and total() < target:  # which limits actually hold the assignment (not "limits" in general)
-            held = {}
+            held: dict[str, set[int]] = {}
             for _, s in (row for g in groups for row in g):
                 cap, why = bound.get(s.id, (0, ""))
                 if cap and s.workout.duration_min >= cap:

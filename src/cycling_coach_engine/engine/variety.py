@@ -103,7 +103,9 @@ def describe(session) -> dict:
     """Actual dose descriptors for the chosen structure, never an equivalence claim."""
     steps = session.workout.flat_steps()
     work = [s for s in steps if s.work]
-    bouts, rests, current, gap = [], [], 0, 0
+    bouts: list[int] = []
+    rests: list[int] = []
+    current, gap = 0, 0
     for step in steps:
         if step.work:
             if gap and bouts:

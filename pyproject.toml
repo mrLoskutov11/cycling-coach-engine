@@ -69,7 +69,7 @@ no_implicit_optional = true
 [[tool.mypy.overrides]]
 module = "cycling_coach_engine.engine.*"
 disable_error_code = ["operator", "union-attr", "arg-type", "type-var", "assignment", "misc", "index",
-                      "var-annotated", "no-redef", "attr-defined", "override", "func-returns-value"]
+                      "override"]
 
 [[tool.mypy.overrides]]
 module = "cycling_coach_engine.domain.enums"

@@ -235,7 +235,7 @@ def build(req: BuildRequest) -> Workout:
         total_rest = reps * off_s
         rests = [total_rest // count] * count
         rests[-1] += total_rest - sum(rests)
-        body = []
+        body: list[Step | Repeat] = []
         for sec, rest in zip(lengths, rests, strict=True):
             body.append(_steady(sec, zone, "Pyramid: steady on target", work=True, scale=req.scale))
             if rest:
@@ -257,7 +257,7 @@ def build(req: BuildRequest) -> Workout:
             Step(duration_s=cycle_s - cycle_s // 2, power_low=round(0.90 * req.scale, 3),
                  power_high=round(0.94 * req.scale, 3), text="Under", work=True),
         ]
-        body: list[Step | Repeat] = []
+        body = []
         for i in range(reps):
             body.append(Repeat(count=blocks, steps=inner))
             if rem > 0:
@@ -282,7 +282,7 @@ def build(req: BuildRequest) -> Workout:
             Step(duration_s=cycle_s - cycle_s // 2, power_low=round(0.88 * req.scale, 3), power_high=round(0.92 * req.scale, 3),
                  text="Under", work=True),
         ]
-        body: list[Step | Repeat] = []
+        body = []
         for i in range(reps):
             body.append(Repeat(count=blocks, steps=inner))
             if rem > 0:

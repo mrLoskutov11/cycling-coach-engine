@@ -88,7 +88,8 @@ def loads_to(ctx: PlanningContext, start: date, end: date, ctl: float,
         if d in planned:
             loads[d] = planned[d]
         else:
-            loads[d], _ = _fallback(ctx, d, ctl), assumed.add(d)
+            loads[d] = _fallback(ctx, d, ctl)
+            assumed.add(d)
         d += timedelta(days=1)
     return loads, assumed
 
