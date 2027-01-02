@@ -21,6 +21,8 @@ stream is execution from the power stream (engine.execution); without it, from d
 
 ### `build_week(ctx: PlanningContext, week_start: date, *, existing: WeeklyPlan | None = None, from_date: date | None = None, reason: str = "weekly", keep_rest_days: frozenset[date] = frozenset()) -> WeekBuildResult`
 
+Reason codes emitted in `WeekBuildResult.reason_codes` are documented in [reason-codes.md](reason-codes.md).
+
 ### `evaluate(w: Workout, s: Series, ftp: float) -> StreamExecution | None`
 
 ### `fit_critical_power(points: list[tuple[int, float]]) -> CPW | None`
