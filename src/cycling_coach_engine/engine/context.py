@@ -8,6 +8,7 @@ from datetime import date, time, timedelta
 from cycling_coach_engine.domain import models as m
 from cycling_coach_engine.domain.enums import Slot, Venue
 from cycling_coach_engine.domain.weather import Forecast
+from cycling_coach_engine.domain.workout import Workout
 
 
 @dataclass
@@ -20,7 +21,7 @@ class PlanningContext:
     wellness: list[m.Wellness] = field(default_factory=list)  # ascending by date
     garmin: dict[date, m.GarminDay] = field(default_factory=dict)  # Garmin data by wake-up date
     variant_choices: dict[str, str] = field(default_factory=dict)  # external_id -> structure variant
-    workout_overrides: dict[str, object] = field(default_factory=dict)  # external_id -> workout of a re-test
+    workout_overrides: dict[str, Workout] = field(default_factory=dict)  # external_id -> workout of a re-test
     activities: list[m.Activity] = field(default_factory=list)
     analyses: list[m.ActivityAnalysis] = field(default_factory=list)
     events: list[m.Event] = field(default_factory=list)

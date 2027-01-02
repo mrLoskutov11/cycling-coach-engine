@@ -68,8 +68,7 @@ def return_context(ctx: PlanningContext, start: date) -> tuple[str, int] | None:
         else:
             back = next((d for d in days if d >= ill), None)
             prev = next((d for d in reversed(days) if d < (back or start)), None)
-            gap = (back or start) - prev - timedelta(days=1) if prev else timedelta(0)
-            gap = gap.days
+            gap = ((back or start) - prev - timedelta(days=1)).days if prev else 0
         if (back is None or start < back + RETURN_WEEK) and (prev is None or regular(prev)):
             return "illness", gap
     injured = any(i.status == "resolved" and (i.resolved_on or i.meta.ended_reported_on or start) >= recent
