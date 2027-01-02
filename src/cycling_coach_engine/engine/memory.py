@@ -68,6 +68,22 @@ def signal_factors(ins: CoachInsight) -> dict:
     return {"key": ins.key, "value": ins.value, "confidence": ins.confidence, "n": len(ins.evidence), "id": ins.id}
 
 
+def _recent(rows: list, now: datetime, pol: MemoryPolicy) -> list:
+    """Observations or analyses of the last `lookback_days` up to today, both ends included."""
+    return [x for x in rows if now.date() - timedelta(days=pol.lookback_days) <= x.date <= now.date()]
+
+
+def _suspend(existing: list[CoachInsight], key: str, now: datetime, pol: MemoryPolicy) -> CoachInsight | None:
+    """Too little recent evidence: an active conclusion drawn from activities becomes a candidate again.
+    One without such evidence was set by the user and does not expire."""
+    prev = next((i for i in existing if i.key == key and i.status == "active"), None)
+    if prev is None or all(e.ref == "user" for e in prev.evidence):
+        return None
+    return prev.model_copy(update={
+        "status": "candidate", "revised_at": now,
+        "statement": f"too few recent observations in {pol.lookback_days} days: the conclusion is not applied until new data"})
+
+
 # ---------- observation: key session after a heavy day ----------
 KEY_TYPES = frozenset(INTENSITY_TYPES) | {WorkoutType.LONG_RIDE}
 
@@ -101,16 +117,16 @@ def key_after_load_insight(observations: list[MemoryObservation], existing: list
     """Key sessions after a heavy day (>= heavy_prev_tss) versus after a light one (<= light_prev_tss).
 
     poor: clearly worse after heavy days; tolerant: no difference; neutral: in between (no effect).
-    An observation deleted/withdrawn by the user is not revived.
+    An observation deleted/withdrawn by the user is not revived. Returns the insight to store, None: nothing to update.
     """
     pol = pol or MemoryPolicy.load()
     if any(i.key == KEY_AFTER_LOAD and i.status == "retracted" for i in existing):
         return None
-    obs = [o for o in observations if o.kind == KEY_AFTER_LOAD and o.confidence >= pol.min_observation_confidence]
+    obs = [o for o in _recent(observations, now, pol) if o.kind == KEY_AFTER_LOAD and o.confidence >= pol.min_observation_confidence]
     heavy = [o for o in obs if o.context.get("prev_day_tss", 0) >= pol.heavy_prev_tss]
     light = [o for o in obs if o.context.get("prev_day_tss", 0) <= pol.light_prev_tss]
     if len(heavy) < pol.min_each or len(light) < pol.min_each:
-        return None
+        return _suspend(existing, KEY_AFTER_LOAD, now, pol)
     hs, ls = mean(o.value for o in heavy), mean(o.value for o in light)
     diff = ls - hs
     if diff >= pol.min_diff:
@@ -173,10 +189,12 @@ def combination_insights(observations: list[MemoryObservation], existing: list[C
     for key, label in labels.items():
         if any(i.key == key and i.status == "retracted" for i in existing):
             continue
-        obs = [o for o in observations if o.kind == key and o.confidence >= pol.min_observation_confidence]
+        obs = [o for o in _recent(observations, now, pol) if o.kind == key and o.confidence >= pol.min_observation_confidence]
         exposed = [o for o in obs if o.context.get("exposed")]
         control = [o for o in obs if not o.context.get("exposed")]
         if min(len(exposed), len(control)) < pol.min_each:
+            if suspended := _suspend(existing, key, now, pol):
+                out.append(suspended)
             continue
         diff = mean(o.value for o in control) - mean(o.value for o in exposed)
         conf = evidence_confidence(len(obs), max(diff, 0))
@@ -198,6 +216,7 @@ def schedule_insights(analyses: list[ActivityAnalysis], existing: list[CoachInsi
                       pol: MemoryPolicy | None = None) -> list[CoachInsight]:
     """Repeated explicit time constraints, never guessed from a missed activity alone."""
     pol = pol or MemoryPolicy.load()
+    analyses = _recent(analyses, now, pol)
     out = []
     for wd in range(7):
         key = f"{BUSY_WEEKDAY}.{wd}"

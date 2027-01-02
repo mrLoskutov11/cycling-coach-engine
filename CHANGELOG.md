@@ -2,6 +2,14 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Coach memory now applies `coach_memory.lookback_days` (180): observations older than that or dated after `now` no
+  longer support an insight. An active insight without enough recent evidence becomes a candidate, so it stops
+  influencing plans until new data. Reported by @GudavalliAchyuth in #3.
+
 ## [0.2.0] - 2027-01-02
 
 ### Added
